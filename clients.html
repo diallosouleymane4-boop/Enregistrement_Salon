@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clients - Salon Daba Plus</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css"><link rel="stylesheet" href="css/responsive.css"><meta name="robots" content="noindex"></head>
+<body><div class="app"><aside id="nav"></aside><main>
+<h1 id="titre">Gestion des clients</h1>
+<div class="outils">
+<div><label for="recherche">Recherche (nom, prénom, téléphone)</label><input id="recherche" type="search"></div>
+<div><label for="du">Inscrit du</label><input id="du" type="date"></div>
+<div><label for="au">au</label><input id="au" type="date"></div>
+<div><label for="tri">Tri par date</label><select id="tri"><option value="desc">Plus récents d’abord</option><option value="asc">Plus anciens d’abord</option></select></div>
+<button class="btn" id="ajouter">+ Ajouter</button></div>
+<div class="tableau"><table><thead><tr><th>Identifiant</th><th>Nom</th><th>Prénom</th><th>Téléphone</th><th>E-mail</th><th>Service</th><th>Inscription</th><th>Actions</th></tr></thead><tbody id="corps"></tbody></table></div>
+<div class="pagination"><button class="btn petit sec" id="prec">Précédent</button><span id="info"></span><button class="btn petit sec" id="suiv">Suivant</button></div>
+</main></div>
+<dialog id="modale"><h2 id="modeTitre"></h2><form id="formClient" novalidate><input type="hidden" id="cId">
+<label for="cNom">Nom *</label><input id="cNom"><label for="cPrenom">Prénom *</label><input id="cPrenom">
+<label for="cTel">Téléphone *</label><input id="cTel" type="tel"><label for="cEmail">E-mail</label><input id="cEmail" type="email">
+<label for="cService">Service</label><input id="cService"><label for="cNotes">Note de l’administrateur</label><textarea id="cNotes" rows="4" maxlength="1000" placeholder="Préférences, remarques, suivi…"></textarea><p class="erreur" id="cErr"></p>
+<div class="actions"><button class="btn" id="cEnreg" type="submit">Enregistrer</button><button class="btn sec" id="annuler" type="button">Fermer</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="js/supabase.js"></script><script src="js/main.js"></script><script src="js/clients.js"></script></body></html>
