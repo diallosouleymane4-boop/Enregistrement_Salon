@@ -1,0 +1,27 @@
+/* Identité Salon Daba Plus : luxe minimaliste */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap');
+:root{--champagne:#D8C3A5;--beige:#EDE3D5;--ivoire:#FAF9F6;--casse:#F5F1EA;--or:#C6A15B;--or-clair:#DCC48E;--brun:#49382E;--r:10px;--ombre:0 6px 24px rgba(73,56,46,.08)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Montserrat,sans-serif;background:var(--ivoire);color:var(--brun);min-height:100vh;line-height:1.6}
+h1,h2,h3,.logo{font-family:'Playfair Display',serif;font-weight:500}
+.centre{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,var(--beige),var(--ivoire))}
+.carte{background:var(--ivoire);border:1px solid var(--or-clair);border-radius:var(--r);box-shadow:var(--ombre);padding:44px 32px;width:100%;max-width:480px;text-align:center;animation:ap .8s ease}
+@keyframes ap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.logo{font-size:1.9rem;letter-spacing:.14em;color:var(--brun)}
+.filet{width:64px;height:1px;background:var(--or);margin:18px auto}
+.carte p{font-weight:300;margin-bottom:24px}
+.btn{display:inline-block;background:var(--or);color:var(--brun);border:1px solid var(--or);border-radius:var(--r);padding:13px 28px;font:600 .85rem Montserrat,sans-serif;letter-spacing:.12em;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:var(--or-clair)}
+.btn.sec{background:transparent}.btn.sec:hover{background:var(--beige)}
+.btn.petit{padding:6px 12px;font-size:.75rem;letter-spacing:.03em}
+.btn.danger{border-color:#9b3d2e;color:#9b3d2e;background:transparent}
+label{display:block;text-align:left;font-size:.8rem;font-weight:500;margin:14px 0 4px}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--champagne);border-radius:var(--r);background:var(--casse);font:400 .95rem Montserrat,sans-serif;color:var(--brun)}
+input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+form .btn{width:100%;margin-top:22px}
+.erreur{color:#9b3d2e;font-size:.82rem;text-align:left;min-height:1.2em;margin-top:4px}
+.ok{color:#4f6b3a}
+.mdp{position:relative}.mdp button{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--or);cursor:pointer;font:500 .75rem Montserrat}
+.cache{display:none!important}
+textarea{width:100%;padding:12px 14px;border:1px solid var(--champagne);border-radius:var(--r);background:var(--casse);font:400 .95rem Montserrat,sans-serif;color:var(--brun);resize:vertical}
+textarea:focus{outline:2px solid var(--or);outline-offset:1px}
