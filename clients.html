@@ -4,7 +4,6 @@
 <div class="outils">
 <div><label for="recherche">Recherche (nom, prénom, téléphone)</label><input id="recherche" type="search"></div>
 <div><label for="du">Inscrit du</label><input id="du" type="date"></div>
-<div><label for="au">au</label><input id="au" type="date"></div>
 <div><label for="tri">Tri par date</label><select id="tri"><option value="desc">Plus récents d’abord</option><option value="asc">Plus anciens d’abord</option></select></div>
 <button class="btn" id="ajouter">+ Ajouter</button></div>
 <div class="tableau"><table><thead><tr><th>Identifiant</th><th>Nom</th><th>Prénom</th><th>Téléphone</th><th>E-mail</th><th>Service</th><th>Inscription</th><th>Actions</th></tr></thead><tbody id="corps"></tbody></table></div>
@@ -13,6 +12,8 @@
 <dialog id="modale"><h2 id="modeTitre"></h2><form id="formClient" novalidate><input type="hidden" id="cId">
 <label for="cNom">Nom *</label><input id="cNom"><label for="cPrenom">Prénom *</label><input id="cPrenom">
 <label for="cTel">Téléphone *</label><input id="cTel" type="tel"><label for="cEmail">E-mail</label><input id="cEmail" type="email">
-<label for="cService">Service</label><input id="cService"><label for="cNotes">Note de l’administrateur</label><textarea id="cNotes" rows="4" maxlength="1000" placeholder="Préférences, remarques, suivi…"></textarea><p class="erreur" id="cErr"></p>
+<label for="cService">Service</label><input id="cService">
+<label for="cDate">Date d’inscription (laisser vide = aujourd’hui)</label><input id="cDate" type="date">
+<label for="cNotes">Note de l’administrateur</label><textarea id="cNotes" rows="4" maxlength="1000" placeholder="Préférences, remarques, suivi…"></textarea><p class="erreur" id="cErr"></p>
 <div class="actions"><button class="btn" id="cEnreg" type="submit">Enregistrer</button><button class="btn sec" id="annuler" type="button">Fermer</button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="js/supabase.js"></script><script src="js/main.js"></script><script src="js/clients.js"></script></body></html>
