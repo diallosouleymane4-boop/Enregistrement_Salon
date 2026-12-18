@@ -1,8 +1,7 @@
-// Réseaux sociaux : lien cliquable si l'adresse est renseignée dans js/salon.js, sinon simple texte
-const reseaux = [['Instagram', SALON.instagram], ['TikTok', SALON.tiktok]];
-$('reseaux').innerHTML = reseaux.map(([n, u]) => u
-  ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n} : Daba Plus lounge spa</a>`
-  : `<span>${n} : Daba Plus lounge spa</span>`).join('');
+// Icônes des réseaux : un lien cliquable par réseau renseigné dans js/salon.js
+const reseaux = [['whatsapp', 'WhatsApp', SALON.whatsapp], ['instagram', 'Instagram', SALON.instagram], ['tiktok', 'TikTok', SALON.tiktok]];
+$('reseaux').innerHTML = reseaux.filter(r => r[2]).map(([icone, nom, url]) =>
+  `<a class="ico" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${nom}" title="${nom}"><i class="fa-brands fa-${icone}"></i></a>`).join('');
 
 // Badge « Ouvert / Fermé » selon l'heure de Dakar (fermé le lundi, 09h30 à 20h20)
 (function () {
