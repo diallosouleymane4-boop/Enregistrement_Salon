@@ -1,4 +1,4 @@
-// Gestion des clients : liste, recherche, filtres, tri, pagination, ajout, modification, suppression
+// Gestion des clients : liste, recherche, filtre par date, tri, pagination, ajout, modification, suppression
 const PAR = 10, vue = new URLSearchParams(location.search).get('vue');
 let page = 0, total = 0, lignes = {}, modeActuel = '';
 const titres = { nouveaux: 'Nouveaux clients (7 derniers jours)', historique: 'Historique des inscriptions' };
@@ -8,10 +8,9 @@ function requete() {
   let q = db.from('clients').select('*', { count: 'exact' });
   const t = $('recherche').value.trim().replace(/[,()%*]/g, '');
   if (t) q = q.or(`nom.ilike.%${t}%,prenom.ilike.%${t}%,telephone.ilike.%${t}%`);
-  let d1 = $('du').value; const d2 = $('au').value;
+  let d1 = $('du').value;
   if (vue === 'nouveaux' && !d1) d1 = new Date(Date.now() - 7*864e5).toISOString().slice(0, 10);
   if (d1) q = q.gte('date_inscription', d1 + 'T00:00:00');
-  if (d2) q = q.lte('date_inscription', d2 + 'T23:59:59');
   return q.order('date_inscription', { ascending: $('tri').value === 'asc' }).range(page*PAR, page*PAR + PAR - 1);
 }
 async function charger() {
@@ -35,6 +34,9 @@ function ouvrir(mode, c = {}) {
   $('cId').value = c.id || ''; $('cNom').value = c.nom || ''; $('cPrenom').value = c.prenom || '';
   $('cTel').value = c.telephone || ''; $('cEmail').value = c.email || ''; $('cService').value = c.service || '';
   $('cNotes').value = c.notes || '';
+  // Date d'inscription : vide pour un nouveau client (= aujourd'hui), sinon la date enregistrée
+  $('cDate').max = new Date().toISOString().slice(0, 10);
+  $('cDate').value = c.date_inscription ? c.date_inscription.slice(0, 10) : '';
   // En mode « Voir », les informations sont verrouillées mais la note reste modifiable
   document.querySelectorAll('#formClient input').forEach(i => i.disabled = mode === 'voir');
   $('cEnreg').textContent = mode === 'voir' ? 'Enregistrer la note' : 'Enregistrer';
@@ -63,8 +65,12 @@ $('formClient').addEventListener('submit', async e => {
   const tel = normTel($('cTel').value), email = $('cEmail').value.trim();
   if (!$('cNom').value.trim() || !$('cPrenom').value.trim()) return $('cErr').textContent = 'Nom et prénom obligatoires.';
   if (!telValide(tel)) return $('cErr').textContent = 'Numéro de téléphone invalide.';
+  const d = $('cDate').value;
+  if (d > new Date().toISOString().slice(0, 10)) return $('cErr').textContent = 'La date ne peut pas être dans le futur.';
   const f = { nom: $('cNom').value.trim(), prenom: $('cPrenom').value.trim(), telephone: tel, email: email || null, service: $('cService').value.trim() || null, notes };
   const id = $('cId').value;
+  // Date choisie (ancien client du cahier) : enregistrée à midi ; si vide, la base met la date du jour
+  if (d && (!id || d !== lignes[id].date_inscription.slice(0, 10))) f.date_inscription = d + 'T12:00:00';
   const { error } = id ? await db.from('clients').update(f).eq('id', id) : await db.from('clients').insert(f);
   if (error) return $('cErr').textContent = error.code === '23505' ? 'Ce numéro existe déjà.' : "Enregistrement impossible (vérifiez les champs).";
   $('modale').close(); charger();
@@ -75,5 +81,5 @@ $('prec').onclick = () => { page--; charger(); };
 $('suiv').onclick = () => { page++; charger(); };
 let minuterie;
 $('recherche').addEventListener('input', () => { clearTimeout(minuterie); minuterie = setTimeout(() => { page = 0; charger(); }, 300); });
-['du', 'au', 'tri'].forEach(i => $(i).addEventListener('change', () => { page = 0; charger(); }));
+['du', 'tri'].forEach(i => $(i).addEventListener('change', () => { page = 0; charger(); }));
 (async () => { if (await exigerAdmin()) { afficherMenu(); charger(); } })();
